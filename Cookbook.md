@@ -65,3 +65,13 @@ db.del_entry("sample")
 ```python
 db.clear()
 ```
+
+# Consensus Genome
+A critical feature of ViReaDB databases is that they can compute consensus genome sequences from a given sequencing dataset extremely quickly. Rather than using viral consensus genome sequence pipelines such as [iVar](https://github.com/andersen-lab/ivar), ViReaDB takes advantage of the fact that viral genomes are relatively short, and it instead counts bases and insertions on-the-fly. The counts and consensus genome sequence are then stored in the database (~1.5 MB per sequencing dataset) to enable rapid lookup in the future.
+
+The base and insertion counts can be computed via the [`compute_counts` function](https://niema.net/vireadb/#vireadb.ViReaDB.compute_counts), and the consensus genome sequence can subsequently be computed via the [`compute_consensus` function](https://niema.net/vireadb/#vireadb.ViReaDB.compute_consensus).
+
+```python
+db.compute_counts("sample")
+db.compute_consensus("sample")
+```
