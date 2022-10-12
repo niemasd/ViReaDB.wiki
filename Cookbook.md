@@ -7,7 +7,7 @@ A **new** ViReaDB database can be **created** via the [`create_db` function](htt
 
 ```python
 import vireadb
-db = vireadb.create_db('sarscov2.db', 'example/NC_045512.2.fas')
+db = vireadb.create_db('sarscov2.db', 'NC_045512.2.fas')
 ```
 
 An **existing** ViReaDB database can be **loaded** via the [`load_db` function](https://niema.net/vireadb/#vireadb.load_db).
@@ -22,4 +22,26 @@ db = vireadb.load_db('sarscov2.db')
 ```python
 import vireadb
 db = vireadb.merge_dbs('merged.db', ['first.db', 'second.db'])
+```
+
+# Adding Entries
+A **new** sequencing dataset can be **added** to a ViReaDB database via the [`add_entry` function](https://niema.net/vireadb/#vireadb.ViReaDB.add_entry).
+
+If the dataset is a FASTQ or FASTQ.GZ, it will automatically be mapped to the reference genome using minimap2, and the resulting CRAM will be stored in the database.
+
+```python
+db.add_entry("sample1", ["sample1_R1.fastq.gz", "sample1_R2.fastq.gz"])
+```
+
+If the dataset is a SAM or BAM, it will automatically be converted to CRAM using samtools, and the resulting CRAM will be stored in the database.
+
+```python
+db.add_entry("sample2", "sample2.sam")
+db.add_entry("sample3", "sample3.bam")
+```
+
+If the dataset is a CRAM, it will be stored in the database as-is.
+
+```python
+db.add_entry("sample4", "sample4.cram")
 ```
