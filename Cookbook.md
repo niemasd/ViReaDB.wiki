@@ -52,3 +52,16 @@ db.add_entry("sample4", "sample4.cram")
 other_db = vireadb.load_db('other.db')
 db.add_all_entries(other_db)
 ```
+
+# Removing Entries
+An **existing** entry can be **deleted** from a ViReaDB database via the [`del_entry` function](https://niema.net/vireadb/#vireadb.ViReaDB.del_entry).
+
+```python
+db.del_entry("sample")
+```
+
+**All** entries can be **deleted** from a ViReaDB database via the [`clear` function](https://niema.net/vireadb/#vireadb.ViReaDB.clear).
+
+```python
+db.clear()
+```
