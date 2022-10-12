@@ -45,3 +45,12 @@ If the dataset is a CRAM, it will be stored in the database as-is.
 ```python
 db.add_entry("sample4", "sample4.cram")
 ```
+
+**All** entries from **another** ViReaDB database can be imported into a ViReaDB database via the [`add_all_entries` function](https://niema.net/vireadb/#vireadb.ViReaDB.add_all_entries).
+
+```python
+import vireadb
+db = vireadb.load_db('sarscov2.db')
+other_db = vireadb.load_db('other.db')
+db.add_all_entries(other_db)
+```
