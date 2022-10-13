@@ -30,7 +30,7 @@ A **new** sequencing dataset can be **added** to a ViReaDB database via the [`ad
 If the dataset is a FASTQ or FASTQ.GZ, it will automatically be mapped to the reference genome using minimap2, and the resulting CRAM will be stored in the database. Note that this will ***not*** trim the reads, so if the reads need to be trimmed, be sure to either (1) trim the FASTQ files prior to adding to a ViReaDB database, or (2) map the FASTQ files to the reference genome and then trim the resulting SAM/BAM/CRAM prior to adding to a ViReaDB database.
 
 ```python
-db.add_entry("sample1", ["sample1_R1.fastq.gz", "sample1_R2.fastq.gz"])
+db.add_entry("sample1", ["sample1_trimmed_R1.fastq.gz", "sample1_trimmed_R2.fastq.gz"])
 ```
 
 If the dataset is a SAM or BAM, it will automatically be converted to CRAM using samtools, and the resulting CRAM will be stored in the database.
