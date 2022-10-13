@@ -54,10 +54,11 @@ db.add_all_entries(other_db)
 ```
 
 # Removing Entries
-An **existing** entry can be **deleted** from a ViReaDB database via the [`del_entry` function](https://niema.net/vireadb/#vireadb.ViReaDB.del_entry).
+An **existing** entry can be **deleted** from a ViReaDB database via the [`del_entry` function](https://niema.net/vireadb/#vireadb.ViReaDB.del_entry) or via Python indexing (`[...]`) operators.
 
 ```python
-db.del_entry("sample")
+db.del_entry("sample1")
+del db["sample2"]
 ```
 
 **All** entries can be **deleted** from a ViReaDB database via the [`clear` function](https://niema.net/vireadb/#vireadb.ViReaDB.clear).
@@ -83,4 +84,55 @@ The **metadata** of a ViReaDB database can be obtained via the [`get_meta` funct
 
 ```python
 meta = db.get_meta()
+```
+
+The **total number** of entries in a ViReaDB database can be obtained via the `len` function.
+
+```python
+num_entries = len(db)
+```
+
+A **list** of **all IDs** in a ViReaDB database can be obtained via the [`get_IDs` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_IDs).
+
+```python
+IDs = db.get_IDs()
+```
+
+The **existence** of a given ID in a ViReaDB database can be checked via the Python `in` operator.
+
+```python
+if "sample" in db:
+    pass # do stuff
+```
+
+An **entire single entry** can be queried from a ViReaDB database via the [`get_entry` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_entry) or via Python indexing (`[...]`) operators.
+
+```python
+sample1_data = db.get_entry("sample1")
+sample2_data = db["sample2"]
+```
+
+**All entries** in a ViReaDB database can be **iterated** over via Python `for` loops.
+
+```python
+for entry_data in db:
+    pass # do stuff
+```
+
+The ``CRAM`` file stored in a given entry can be exported from a ViReaDB database via the [`export_cram` function](https://niema.net/vireadb/#vireadb.ViReaDB.export_cram).
+
+```python
+db.export_cram("sample", "sample.cram")
+```
+
+The **base and insertion counts** computed for a given entry can be queried from a ViReaDB database via the [`get_counts` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_counts).
+
+```python
+position_counts, insertion_counts = db.get_counts("sample")
+```
+
+The **consensus genome sequence** computed for a given entry can be queried form a ViReaDB database via the [`get_consensus` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_consensus).
+
+```python
+consensus_sequence = db.get_consensus("sample")
 ```
