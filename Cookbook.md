@@ -131,8 +131,14 @@ The **base and insertion counts** computed for a given entry can be queried from
 position_counts, insertion_counts = db.get_counts("sample")
 ```
 
-The **consensus genome sequence** computed for a given entry can be queried form a ViReaDB database via the [`get_consensus` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_consensus).
+The **consensus genome sequence** computed for a given entry can be queried from a ViReaDB database via the [`get_consensus` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_consensus).
 
 ```python
 consensus_sequence = db.get_consensus("sample")
+```
+
+**Multiple consensus genome sequences** can be exported from a ViReaDB database in the FASTA format via the [`export_fasta` function](https://niema.net/vireadb/#vireadb.ViReaDB.export_fasta).
+
+```python
+db.export_fasta("sequences.fasta", ["sample1", "sample2"])
 ```
