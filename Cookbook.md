@@ -27,7 +27,7 @@ db = vireadb.merge_dbs('merged.db', ['first.db', 'second.db'])
 # Adding Entries
 A **new** sequencing dataset can be **added** to a ViReaDB database via the [`add_entry` function](https://niema.net/vireadb/#vireadb.ViReaDB.add_entry).
 
-If the dataset is a FASTQ or FASTQ.GZ, it will automatically be mapped to the reference genome using minimap2, and the resulting CRAM will be stored in the database.
+If the dataset is a FASTQ or FASTQ.GZ, it will automatically be mapped to the reference genome using minimap2, and the resulting CRAM will be stored in the database. Note that this will ***not*** trim the reads, so if the reads need to be trimmed, be sure to either (1) trim the FASTQ files prior to adding to a ViReaDB database, or (2) map the FASTQ files to the reference genome and then trim the resulting SAM/BAM/CRAM prior to adding to a ViReaDB database.
 
 ```python
 db.add_entry("sample1", ["sample1_R1.fastq.gz", "sample1_R2.fastq.gz"])
