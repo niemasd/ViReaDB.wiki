@@ -75,3 +75,12 @@ The base and insertion counts can be computed via the [`compute_counts` function
 db.compute_counts("sample")
 db.compute_consensus("sample")
 ```
+
+# Getting Data
+Data can be queried from a ViReaDB database using many available getter functions.
+
+The **metadata** of a ViReaDB database can be obtained via the [`get_meta` function](https://niema.net/vireadb/#vireadb.ViReaDB.get_meta).
+
+```python
+meta = db.get_meta()
+```
