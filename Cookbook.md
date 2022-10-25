@@ -1,4 +1,4 @@
-This page contains many examples of ViReaDB usage.
+This page contains many examples of ViReaDB usage. Full documentation can be found at https://niemasd.github.io/ViReaDB/.
 
 # Creating/Loading Databases
 A database is represented as a [`ViReaDB` object](https://niema.net/vireadb/#vireadb.ViReaDB), which handles interfacing with the SQLite3 database that actually stores the data. It handles calling dependency tools (e.g. [samtools](https://github.com/samtools/samtools) and [minimap2](https://github.com/lh3/minimap2)) as well as handling LZMA compression/decompression.
@@ -76,6 +76,15 @@ The base and insertion counts can be computed via the [`compute_counts` function
 db.compute_counts("sample")
 db.compute_consensus("sample")
 ```
+
+# Removing Reads from an Entry
+After computing base/insertion counts and a consensus genome sequence, you may want to remove the actual raw reads from the ViReaDB entry (while keeping the counts and sequence) to save space, e.g. for ease of sharing. You can do so as follows:
+
+```python
+db.del_reads("sample")
+```
+
+**Note: You should *ONLY* do this if you have the raw sequence data saved elsewhere, or if you're deleting reads from a *copy* of an existing ViReaDB database in order to share base/insertion counts + consensus sequence compactly.**
 
 # Getting Data
 Data can be queried from a ViReaDB database using many available getter functions.
